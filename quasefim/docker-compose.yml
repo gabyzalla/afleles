@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    restart: always
+    ports:
+      - "5672:5672"     # Porta usada pelas aplicações
+      - "15672:15672"   # Painel administrativo (http://localhost:15672)
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: admin
+
+  gamificacao:
+    container_name: gamificacao_app
+    image: habila/ac2lelees_final:latest
+    restart: always
+    ports:
+      - "8080:8080"
+    depends_on:
+      - rabbitmq        # garante que o RabbitMQ sobe antes do seu app
